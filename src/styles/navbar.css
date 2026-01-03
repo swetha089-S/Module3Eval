@@ -1,0 +1,10 @@
+.navbar {
+  background: white;
+  padding: 10px;
+  margin-bottom: 15px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+.navbar input {
+  width: 300px;
+  padding: 8px;
+}
