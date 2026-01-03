@@ -1,0 +1,13 @@
+.dashboard-container {
+    display: flex;
+}
+.dashboard-container {
+    flex: 1;
+    padding: 15px;
+
+}
+.grid {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}

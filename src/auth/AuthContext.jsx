@@ -1,0 +1,33 @@
+import { Children, createContext,  useState } from "react";
+const AuthContext = createContext();
+export const AuthProvider=({ Children }) => { 
+    const[user , setUser]=useState(JSON.parse(localStorage.getItem("user")) || null);
+    const login =(email,password) => {
+        if (email === "admin@gmail.com" && password=== "admin1234") {
+            const adminUser = { role: "admin",email};
+            setUser(adminUser);
+            localStorage.setItem("user",JSON.stringify(adminUser));
+            return "admin" ;
+        }
+
+        if (email === "customer@gmail.com" && password === "customer1234") {
+            const customerUser ={ role:"customer",email};
+            setUser(customerUser);
+            localStorage.setItem("user",JSON.stringify(customerUser));
+            return "customer";
+        }
+        return null;
+    };
+    const logout =() => {
+        setUser(null);
+        localStorage.removeItem("user");
+    };
+    return (
+        <AuthContext.Provider value ={{ user, login, logout}} >{Children} </AuthContext.Provider> 
+    );
+};
+
+    
+
+
+
